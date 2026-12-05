@@ -1,0 +1,24 @@
+{
+  "endpoint": "/v1/images/generations",
+  "request": {
+    "model": "gpt-image-2.6-ext",
+    "version": "sunburst",
+    "prompt": "Museum-grade cinematic game ending illustration in the exact Song Dynasty Gongbi and classical silk ink-wash style of the reference image (delicate fine ink outlines, muted mineral pigments, aged silk-paper texture, poetic lighting). Scene 'Letters Cut Off': Cold blue-grey and muted ink-ash winter night palette, noticeably colder and lonelier than a warm home. On the left-to-center side of the frame, beside the same Northern Song wooden lattice west window with snow outside, the same gentle Northern Song woman in a plain pale-grey robe sits completely alone. She holds a rice paper letter covered almost entirely in cold heavy black censor bars up toward a dim, fading bronze oil lamp, trying in vain to read through the ink. A neat stack of older folded letters sits beside an open wooden keepsake box on the table. Vast quiet solitude and grief. The right 35% of the 16:9 composition fades into deep cold ink-charcoal shadow for clean typography placement. Strictly NO readable text, NO characters, NO UI.",
+    "size": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "n": 1,
+    "output_format": "webp"
+  },
+  "response": {
+    "code": 200,
+    "data": [
+      {
+        "status": "submitted",
+        "task_id": "task_01M8WYH92MGVDY6FRGD4B41F18"
+      }
+    ]
+  },
+  "task_id": "task_01M8WYH92MGVDY6FRGD4B41F18",
+  "state": "submitted"
+}

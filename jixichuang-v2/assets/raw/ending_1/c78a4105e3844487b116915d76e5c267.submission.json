@@ -1,0 +1,24 @@
+{
+  "endpoint": "/v1/images/generations",
+  "request": {
+    "model": "gpt-image-2.6-ext",
+    "version": "sunburst",
+    "prompt": "Museum-grade cinematic game ending illustration in the exact Song Dynasty Gongbi and classical silk ink-wash style of the reference image (delicate fine ink outlines, muted mineral pigments, aged silk-paper texture, poetic lighting). Scene 'Home Letter Worth Ten Thousand Gold': Inside a quiet Northern Song home at night beside a traditional paper-pasted wooden lattice west window. A gentle Northern Song woman in a plain muted pale-grey and cream Song beizi robe with a simple low bun sits beside an antique open-saucer bronze oil lamp casting a warm golden amber glow. Positioned on the left-to-center side of the frame, she holds a heavily black-ink-redacted rice paper letter close to the warm lamp flame, eyes slightly reddened yet smiling softly as she reads to her young child leaning closely beside her in a quilted winter jacket. Warm golden light focuses on her hands, the translucent letter with bold black ink blots, the child's face, and her tear-glistening gentle eyes. The right 35% of the 16:9 composition fades smoothly into deep warm ink-charcoal shadow for clean typography placement. Strictly NO readable text, NO characters, NO UI.",
+    "size": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "n": 1,
+    "output_format": "webp"
+  },
+  "response": {
+    "code": 200,
+    "data": [
+      {
+        "status": "submitted",
+        "task_id": "task_01M8WYH95VHBMMEZW78QRXS3VY"
+      }
+    ]
+  },
+  "task_id": "task_01M8WYH95VHBMMEZW78QRXS3VY",
+  "state": "submitted"
+}

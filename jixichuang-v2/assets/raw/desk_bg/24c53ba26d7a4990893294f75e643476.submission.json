@@ -1,0 +1,24 @@
+{
+  "endpoint": "/v1/images/generations",
+  "request": {
+    "model": "gpt-image-2.6-ext",
+    "version": "flare",
+    "prompt": "Top-down straight-on view of an ancient Northern Song Dynasty dark wooden frontier post-station desk at night, in the exact Song Dynasty Gongbi and classical silk ink-wash illustration style of the reference image: delicate fine ink outlines, muted mineral pigments, subtle aged silk-paper grain, dark ink-wash vignette around edges. Upper-left corner (around x=14%, y=16%): ONE authentic Song Dynasty open saucer bronze oil lamp with strictly ONE single delicate warm amber flame casting soft golden light diagonally toward the center-right. The rest of the entire wooden tabletop must be completely CLEAN and EMPTY aged dark wood planks with subtle wood grain so game UI can sit on top. NO paper, NO letters, NO books, NO inkstone, NO brush, NO seal, NO text.",
+    "size": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "n": 1,
+    "output_format": "webp"
+  },
+  "response": {
+    "code": 200,
+    "data": [
+      {
+        "status": "submitted",
+        "task_id": "task_01M8WYKKNR33BEB26JTNPBMC77"
+      }
+    ]
+  },
+  "task_id": "task_01M8WYKKNR33BEB26JTNPBMC77",
+  "state": "submitted"
+}

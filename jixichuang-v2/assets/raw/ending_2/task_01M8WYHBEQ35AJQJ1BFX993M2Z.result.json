@@ -1,0 +1,25 @@
+{
+  "code": 200,
+  "data": {
+    "actual_time": 42,
+    "billing_status": "settled",
+    "completed": 1796267921,
+    "cost": 0.03,
+    "created": 1796267879,
+    "credits_cost": 0.3,
+    "estimated_time": 60,
+    "id": "task_01M8WYHBEQ35AJQJ1BFX993M2Z",
+    "progress": 100,
+    "result": {
+      "images": [
+        {
+          "expires_at": 1796527121,
+          "url": [
+            "https://getapib.org/image/9998203732078706-7a2cb3f1-1189-4c0d-a17c-b47af055560b-image_task_01M8WYJK7PQKP0XKJJXXXYGNW0_0.png"
+          ]
+        }
+      ]
+    },
+    "status": "completed"
+  }
+}

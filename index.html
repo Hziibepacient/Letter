@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#282018">
+  <title>查信 · 北宋边关家书</title>
+  <link rel="stylesheet" href="./game.css">
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <main class="stage">
+    <header class="masthead">
+      <div>
+        <h1>查信</h1>
+        <p class="setting">北宋边关家书</p>
+      </div>
+      <div class="register" id="register" hidden>
+        <p class="progress" id="progress"></p>
+        <dl class="scores" aria-label="当前数值" aria-live="polite">
+          <div><dt>心意</dt><dd id="heart">40</dd></div>
+          <div><dt>疑心</dt><dd id="suspicion">0</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="opening correspondence" id="opening">
+      <div class="underfold" aria-hidden="true"></div>
+      <article class="letter opening-sheet" aria-labelledby="opening-title">
+        <p class="opening-date">北宋庆历四年 · 宋夏边关</p>
+        <h2 id="opening-title">西窗的一封信</h2>
+        <p>塞外落了雪。种世衡奉命督筑细腰城，他的妻子刘氏留在家中，托人捎来一件新绵袄，等他写信报平安。</p>
+        <p>你是驿站查信的小吏。他的家书出关前，都要过你的案。漏了军情，军府会追查。划得太多，她就收不到他的回话。</p>
+        <footer class="actions">
+          <p class="prompt">点一句划掉，再点恢复。查妥后落印。</p>
+          <button class="stamp-button" id="start" type="button"><span class="stamp-icon" aria-hidden="true">启</span>拆第一封</button>
+        </footer>
+      </article>
+    </div>
+
+    <div class="desk" id="desk" hidden>
+      <div class="side">
+        <aside class="orders" aria-label="军府查验条">
+          <h2>军府查验条</h2>
+          <p>点掉军情，留下家话。</p>
+          <p id="rule"></p>
+        </aside>
+        <div class="clues" id="clues" aria-label="随信线索"></div>
+        <div class="inkstone" aria-hidden="true"></div>
+      </div>
+      <div class="correspondence">
+        <div class="underfold" aria-hidden="true"></div>
+        <article class="letter" id="paper" aria-labelledby="letter-title">
+          <header class="letter-head">
+            <p id="letter-date"></p>
+            <h2 id="letter-title" tabindex="-1"></h2>
+          </header>
+          <p id="greeting" class="greeting"></p>
+          <div class="columns" id="columns"></div>
+          <div class="letter-tail">
+            <div class="impression" id="impression" aria-hidden="true" hidden>驿传<br>放行</div>
+            <p class="signature" id="signature"></p>
+          </div>
+          <div class="preview" id="preview" hidden>
+            <span>她会读到</span>
+            <p id="preview-text" aria-live="polite"></p>
+          </div>
+          <div class="feedback" id="feedback" role="status" hidden><p id="feedback-text"></p></div>
+          <footer class="actions">
+            <p class="prompt" id="prompt"></p>
+            <button class="stamp-button" id="stamp" type="button"><span class="stamp-icon" aria-hidden="true">驿</span>落印放行</button>
+            <button class="stamp-button" id="onward" type="button" hidden></button>
+          </footer>
+        </article>
+      </div>
+    </div>
+
+    <article id="ending" class="ending" hidden>
+      <div class="ending-content">
+        <h2 id="ending-title" tabindex="-1"></h2>
+        <div class="ending-story" id="ending-story"></div>
+        <button class="stamp-button" id="restart" type="button">重查此卷</button>
+      </div>
+    </article>
+
+    <footer class="stage-footer"><button class="text-button" id="sources-button" type="button">史料与出处</button></footer>
+    <noscript>打开浏览器的 JavaScript 后即可查信。</noscript>
+  </main>
+
+  <dialog id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">史料与出处</h2>
+    <p>范仲淹的墓志记载，种世衡在苦寒中督筑细腰城，城成后病发，卒于庆历五年正月初七。妻刘氏封万年县君。七封家书及其具体日期、来往口信、军府查验条和驿铺审信的职位均为剧情创作。 <a href="https://www.guxuo.com/mj/f/fzy/skw/084.htm" target="_blank" rel="noopener">《种世衡墓志铭》</a> · <a href="https://zh.wikisource.org/zh-hans/宋史_(四庫全書本)/卷335" target="_blank" rel="noopener">《宋史》卷三三五</a></p>
+    <p>《武经总要》记载取旧诗四十个不重字来对应军务，原文未指定诗名。「巴山」的含义是本作设定。 <a href="https://www.shidianguji.com/zh/book/SK1390/chapter/1l94v9l00xz5a" target="_blank" rel="noopener">《武经总要·字验》</a></p>
+    <p>《永乐大典》所引《金玉新书》条文针对盗拆军期机密递件。游戏里的家书查验和问罪为剧情创作。 <a href="https://commons.wikimedia.org/wiki/File:NLC511-023031404041180-44565_宋元驛制紀事_永樂大典所引『金玉新書』及『經世大典』逸文.pdf" target="_blank" rel="noopener">辑录影印，PDF 第 28 页</a></p>
+    <p>末信引用唐代李商隐《夜雨寄北》后二句。玩家删过的句子保留原字顺序。 <a href="https://zh.wikisource.org/zh-hant/夜雨寄北" target="_blank" rel="noopener">诗集原文</a> · <a href="https://github.com/chinese-poetry/chinese-poetry/blob/d651e494e0ecb49555f9f473aa7c97ed0e4b53b7/全唐诗/唐诗三百首.json" target="_blank" rel="noopener">诗词数据</a></p>
+    <p>界面字体为马善政毛笔楷书及霞鹜文楷，按 SIL OFL 1.1 使用。</p>
+    <form method="dialog"><button class="stamp-button" type="submit">收起</button></form>
+  </dialog>
+</body>
+</html>

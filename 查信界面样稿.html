@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>查信 · 驿铺夜案</title>
+  <style>
+    @font-face {
+      font-family: 'Letter Brush';
+      src: url('./ui-assets/title.woff2') format('woff2');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Letter Hand';
+      src: url('./ui-assets/hand.woff2') format('woff2');
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: dark;
+      --hand: 'Letter Hand', 'KaiTi', serif;
+      --brush: 'Letter Brush', 'STKaiti', 'KaiTi', serif;
+      --paper: #e5d0a9;
+      --ink: #302419;
+      --seal: #88382a;
+      --light: #e0c9a2;
+      --muted: #baa98e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 300px;
+      min-height: 100vh;
+      color: var(--light);
+      font: 16px/1.5 var(--hand);
+      background:
+        radial-gradient(ellipse at 28% 12%, #c6934a38, transparent 62%),
+        radial-gradient(ellipse at 50% 55%, transparent 24%, #100d0be6 100%),
+        #26201a url('./ui-assets/desk.webp') center / cover fixed;
+    }
+
+    button { font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible { outline: 2px solid #a63d2a; outline-offset: 3px; }
+    .stage { width: min(1056px, 100% - 80px); margin-inline: auto; padding-block: 32px 24px; }
+    .masthead { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
+    .masthead h1 { margin: 0; color: #f3dbb2; font: 400 clamp(58px, 7vw, 88px)/.9 var(--brush); letter-spacing: -.045em; text-shadow: 0 3px 17px #0b0806c4; }
+    .setting { margin: 8px 0 0 7px; color: var(--muted); font-size: 15px; letter-spacing: .18em; }
+    .register { margin-bottom: 3px; text-align: right; }
+    .progress { margin: 0 1px 6px; color: var(--muted); font-size: 14px; letter-spacing: .11em; }
+    .scores { display: flex; gap: 18px; margin: 0; padding: 5px 0 0 16px; border-top: 1px solid #d0ab753d; }
+    .scores div { display: flex; align-items: baseline; gap: 8px; }
+    .scores dt { color: var(--muted); font-size: 15px; white-space: nowrap; }
+    .scores dd { margin: 0; font-size: 21px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+
+    .desk { display: grid; grid-template-columns: minmax(180px, 215px) minmax(0, 1fr); column-gap: clamp(28px, 5vw, 68px); align-items: start; }
+    .orders {
+      position: relative;
+      max-width: 220px;
+      margin: 46px 0 0 8px;
+      padding: 21px 20px 24px;
+      color: #322c20;
+      background: linear-gradient(155deg, #d2bb89a8, #998b68b8), url('./ui-assets/paper.webp') center / 460px;
+      box-shadow: 3px 4px 0 #5a4431, 8px 10px 19px #0a0806b0;
+      transform: rotate(-4deg);
+    }
+    .orders::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; left: 0; height: 5px;
+      background: #88735275;
+      border-bottom: 1px solid #6a50374a;
+    }
+    .orders h2 { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #6550386b; color: #644c31; font-size: 16px; font-weight: 400; letter-spacing: .25em; }
+    .orders p { margin: 0; font-size: 20px; line-height: 1.5; }
+    .orders p + p { margin-top: 14px; color: #534632; font-size: 14px; }
+    .inkstone {
+      position: relative; width: 107px; height: 72px; margin: 110px auto 0;
+      border-radius: 46% 49% 48% 48%;
+      background: radial-gradient(ellipse at 45% 46%, #14120f 53%, #3f392c 57%, #59503d 71%);
+      box-shadow: inset 1px 1px 2px #8a785b95, inset -3px -5px 4px #201c16, 4px 8px 12px #0b0807ad;
+      transform: rotate(-13deg);
+    }
+    .inkstone::after {
+      content: ''; position: absolute; top: 30px; left: -20px;
+      width: 165px; height: 8px;
+      background: linear-gradient(90deg, #211610 0 17%, #68543c 17% 22%, #956d41 22% 98%, #473120 98%);
+      border-radius: 45% 2px 2px 45%;
+      box-shadow: inset 0 1px 2px #d7aa6959, 2px 3px 5px #0a0806ba;
+      transform: rotate(-16deg);
+    }
+
+    .correspondence { position: relative; min-width: 0; isolation: isolate; }
+    .underfold {
+      position: absolute; z-index: -1; inset: 27px 6px 44px 7px;
+      background: linear-gradient(145deg, #d1b1834d, #62442aae), #ad8658 url('./ui-assets/paper.webp') center / 590px;
+      box-shadow: 4px 12px 34px #090706ce;
+      transform: rotate(2deg) translate(8px, 8px);
+      pointer-events: none;
+    }
+    .letter {
+      position: relative;
+      margin: 0;
+      min-height: 515px;
+      padding: 27px 38px 16px;
+      color: var(--ink);
+      color-scheme: light;
+      background:
+        linear-gradient(90deg, #9570452d, transparent 7%, #c9a3730b 49.5%, #99754923 50%, transparent 50.5%, transparent 90%, #9c794a24),
+        radial-gradient(ellipse at 41% 23%, #fff1c94a, transparent 74%),
+        var(--paper) url('./ui-assets/paper.webp') center / 740px;
+      box-shadow: 0 3px 1px #876642, -7px 13px 29px #130c08b7;
+    }
+    .letter::before {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 34%; height: 1px;
+      box-shadow: 0 3px 7px 1px #805e302a;
+      border-top: 1px solid #8e6e3d20;
+      pointer-events: none;
+    }
+    .address { position: absolute; right: 24px; top: 23px; margin: 0; padding: 6px 2px; border: 1px solid #893d2c85; color: #803424; font-size: 12px; line-height: 1; letter-spacing: .2em; writing-mode: vertical-rl; }
+    .columns { display: flex; flex-direction: row-reverse; align-items: start; padding: 8px 8px 0; margin: 0; }
+    .column { flex: 1 1 0; min-width: 44px; display: flex; flex-direction: column; align-items: center; gap: 3px; margin: 0; }
+    .column:nth-child(1) { align-items: flex-start; }
+    .column:nth-child(2) { padding-top: 20px; }
+    .column:nth-child(3) { padding-top: 40px; }
+    .column:nth-child(4) { padding-top: 52px; }
+    .word {
+      display: block;
+      position: relative;
+      min-width: 44px; min-height: 44px;
+      margin: 0;
+      padding: 3px 5px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 400 clamp(23px, 2.5vw, 33px)/1.13 var(--hand);
+      letter-spacing: .075em;
+      writing-mode: vertical-rl;
+      text-align: start;
+      white-space: nowrap;
+    }
+    button.word { transition: background-color 120ms ease, color 120ms ease; }
+    @media (hover: hover) { button.word:not(:disabled):hover { background: #8b54301b; } }
+    .greeting { padding-top: 0; color: #37281d; font-size: 36px; }
+    .signature { margin-top: 201px; color: #68503b; font-size: 25px; }
+    .word[aria-pressed='true'] { color: #6a3e30; background: #8b473018; }
+    .word[aria-pressed='true']::after {
+      content: '';
+      position: absolute;
+      inset: 1px calc(50% - 2.5px);
+      background: linear-gradient(0deg, #6b282380, #7d352a 32%, #813125 76%, #843c285c);
+      clip-path: polygon(49% 0, 92% 5%, 69% 21%, 100% 39%, 83% 59%, 93% 78%, 41% 95%, 32% 100%, 8% 94%, 42% 81%, 7% 65%, 23% 44%, 19% 30%, 62% 19%);
+      transform: rotate(3deg);
+      pointer-events: none;
+    }
+
+    .actions {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      min-height: 65px; margin-top: 22px; padding-top: 11px;
+      border-top: 1px solid #8e6d4256;
+    }
+    .prompt { margin: 0; color: #634b34; font-size: 14px; }
+    .stamp-button {
+      display: inline-flex; align-items: center; gap: 9px;
+      flex: 0 0 auto; min-height: 48px; padding: 5px 12px 5px 6px;
+      border: 1px solid #64281e;
+      color: #ffeac9;
+      background: linear-gradient(152deg, #9d4938, #773224);
+      box-shadow: inset 0 0 0 1px #d893654d, 1px 3px 4px #3b211456;
+      font-size: 16px;
+    }
+    .stamp-button:active { transform: translateY(1px); box-shadow: inset 0 1px 4px #492419a8; }
+    .stamp-icon { display: grid; place-items: center; width: 30px; aspect-ratio: 1; border: 1px solid #f8d5a3aa; font: 400 22px/1 var(--brush); }
+    .impression {
+      position: absolute; bottom: 84px; left: 39px;
+      display: grid; place-items: center; width: 67px; height: 67px;
+      border: 3px double currentColor; color: #863428;
+      font: 400 23px/.93 var(--brush); text-align: center;
+      mix-blend-mode: multiply; transform: rotate(-9deg);
+      pointer-events: none;
+    }
+    .impression[hidden] { display: none; }
+    .impression:not([hidden]) { animation: ink-press 240ms ease-out both; }
+    @keyframes ink-press {
+      from { opacity: 0; transform: rotate(-13deg) scale(1.24); }
+      to { opacity: .84; transform: rotate(-9deg) scale(1); }
+    }
+    .caption { margin: 26px 2px 0; color: var(--muted); font-size: 13px; text-align: right; }
+
+    @media (max-width: 760px) {
+      .stage { width: min(470px, 100% - 32px); padding-block: 20px 18px; }
+      .masthead { gap: 10px; margin-bottom: 17px; }
+      .masthead h1 { font-size: clamp(50px, 14vw, 68px); }
+      .setting { margin: 6px 0 0 2px; font-size: 12px; letter-spacing: .1em; }
+      .progress { margin-bottom: 4px; font-size: 12px; letter-spacing: 0; }
+      .scores { gap: 12px; padding-left: 3px; }
+      .scores div { gap: 5px; }
+      .scores dt { font-size: 13px; }
+      .scores dd { font-size: 17px; }
+      .desk { display: block; }
+      .orders { max-width: none; margin: 0 12px 14px 1px; padding: 9px 12px 9px; transform: rotate(-1.2deg); }
+      .orders::before { height: 2px; }
+      .orders h2 { display: none; }
+      .orders p { font-size: 17px; }
+      .orders br, .inkstone { display: none; }
+      .orders p + p { margin-top: 2px; font-size: 13px; }
+      .letter { min-height: 0; padding: 22px 12px 10px; }
+      .address { display: none; }
+      .underfold { bottom: 31px; transform: rotate(1deg) translate(4px, 5px); }
+      .columns { padding: 0; }
+      .column:nth-child(2) { padding-top: 8px; }
+      .column:nth-child(3) { padding-top: 17px; }
+      .column:nth-child(4) { padding-top: 28px; }
+      .column:nth-child(1) { align-items: center; }
+      .word { padding-inline: 3px; padding-block: 8px; font-size: clamp(20px, 6vw, 25px); }
+      .greeting { font-size: clamp(23px, 6.5vw, 28px); }
+      .signature { margin-top: 145px; font-size: 18px; }
+      .actions { margin-top: 14px; min-height: 58px; padding-top: 8px; }
+      .prompt { font-size: 12px; }
+      .stamp-button { padding-right: 9px; font-size: 15px; }
+      .impression { left: 17px; bottom: 64px; width: 54px; height: 54px; font-size: 18px; }
+      .caption { margin-top: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <header class="masthead">
+      <div>
+        <h1>查信</h1>
+        <p class="setting">北宋西北驿铺</p>
+      </div>
+      <div class="register">
+        <p class="progress">第一封 / 共五封</p>
+        <dl class="scores" aria-label="样稿数值">
+          <div><dt>心意</dt><dd>60</dd></div>
+          <div><dt>疑心</dt><dd>0</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="desk">
+      <div>
+        <aside class="orders">
+          <h2>查验条</h2>
+          <p>点掉军情，<br>留下家话。</p>
+          <p>再点一次可以恢复。</p>
+        </aside>
+        <div class="inkstone" aria-hidden="true"></div>
+      </div>
+
+      <div class="correspondence">
+        <div class="underfold" aria-hidden="true"></div>
+        <article class="letter" aria-label="种世衡的家书">
+          <p class="address" aria-hidden="true">家书</p>
+          <div class="columns">
+            <p class="column"><span class="word greeting">刘氏亲启</span></p>
+            <p class="column">
+              <button class="word" type="button" aria-pressed="false">西窗漏风，</button>
+              <button class="word" type="button" aria-pressed="false">窗纸可补好？</button>
+            </p>
+            <p class="column">
+              <button class="word" type="button" aria-pressed="false">细腰城内，</button>
+              <button class="word" type="button" aria-pressed="false">有守兵三百。</button>
+            </p>
+            <p class="column">
+              <button class="word" type="button" aria-pressed="false">夜里冷些，</button>
+              <button class="word" type="button" aria-pressed="false">记得添件衣。</button>
+            </p>
+            <p class="column"><span class="word signature">世衡手书</span></p>
+          </div>
+          <div class="impression" aria-hidden="true" hidden>驿传<br>放行</div>
+          <footer class="actions">
+            <p class="prompt" aria-live="polite">盖章后，这封信不能再改。</p>
+            <button class="stamp-button" type="button"><span class="stamp-icon" aria-hidden="true">驿</span><span class="stamp-label">盖章放行</span></button>
+          </footer>
+        </article>
+        <p class="caption">界面样稿</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    const phrases = document.querySelectorAll('button.word');
+    const stamp = document.querySelector('.stamp-button');
+    const imprint = document.querySelector('.impression');
+    const stampLabel = document.querySelector('.stamp-label');
+    const prompt = document.querySelector('.prompt');
+
+    for (const phrase of phrases) {
+      phrase.addEventListener('click', () => {
+        phrase.setAttribute('aria-pressed', String(phrase.getAttribute('aria-pressed') !== 'true'));
+      });
+    }
+
+    stamp.addEventListener('click', () => {
+      const posted = imprint.hidden;
+      imprint.hidden = !posted;
+      for (const phrase of phrases) {
+        phrase.disabled = posted;
+        if (!posted) phrase.setAttribute('aria-pressed', 'false');
+      }
+      stampLabel.textContent = posted ? '重看样稿' : '盖章放行';
+      prompt.textContent = posted ? '家书已放行。' : '盖章后，这封信不能再改。';
+    });
+  </script>
+</body>
+</html>

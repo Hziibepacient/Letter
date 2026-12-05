@@ -1,0 +1,24 @@
+{
+  "endpoint": "/v1/images/generations",
+  "request": {
+    "model": "gpt-image-2.6-ext",
+    "version": "flare",
+    "prompt": "Museum-grade cinematic game ending illustration in the exact Song Dynasty Gongbi and classical silk ink-wash style of the reference image (delicate fine ink outlines, muted mineral pigments, aged silk-paper texture, dramatic chiaroscuro). Scene 'Official Seal Confiscated': First-person angled top-down view of the dark wooden frontier post-station desk at night. On the left-to-center side of the frame, a stern military inspector's hand emerging from a dark Song official robe sleeve slams down onto a still-wet ink-marked rice paper letter on the desk, while a second stern hand reaches in to confiscate the carved wooden official seal stamp and bamboo brush. Nearby, the antique open-saucer bronze oil lamp has just been snuffed out, with a thin delicate wisp of pale grey smoke curling upward into the cold dark air. Oppressive, silent, chilling atmosphere. The right 35% of the 16:9 composition fades into deep ink-black shadow for clean typography placement. Strictly NO readable text, NO characters, NO UI.",
+    "size": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "n": 1,
+    "output_format": "webp"
+  },
+  "response": {
+    "code": 200,
+    "data": [
+      {
+        "status": "submitted",
+        "task_id": "task_01M8WZ5Y8DZNQ7871M477RTHM3"
+      }
+    ]
+  },
+  "task_id": "task_01M8WZ5Y8DZNQ7871M477RTHM3",
+  "state": "submitted"
+}

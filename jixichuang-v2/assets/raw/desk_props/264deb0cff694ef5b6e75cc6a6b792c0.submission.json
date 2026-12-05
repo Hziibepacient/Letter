@@ -1,0 +1,24 @@
+{
+  "endpoint": "/v1/images/generations",
+  "request": {
+    "model": "gpt-image-2.6-ext",
+    "version": "flare",
+    "prompt": "Clean game UI prop asset sheet on a PURE SOLID WHITE (#FFFFFF) background with generous empty white margins between items, strictly NO cast shadows on the white background, in the exact Song Dynasty Gongbi and classical silk ink-wash illustration style of the reference image (delicate fine ink outlines, muted mineral pigments). Arrange 4 completely separate, non-overlapping top-down Northern Song desk objects in a neat 2x2 grid: Top-left: a dark slate Duan inkstone with glossy black ink and a bamboo calligraphy brush resting on it. Top-right: a small celadon porcelain ink-drop dish with a dark ink droplet and tiny dropper spoon. Bottom-left: a weathered carved wooden-stone official seal stamp standing upright. Bottom-right: an open round Song celadon porcelain box filled with vermilion red seal paste with its lid beside it. Strictly pure white background, clean edges, NO text, NO grid lines, NO borders.",
+    "size": "3:2",
+    "resolution": "2k",
+    "quality": "high",
+    "n": 1,
+    "output_format": "png"
+  },
+  "response": {
+    "code": 200,
+    "data": [
+      {
+        "status": "submitted",
+        "task_id": "task_01M8WYFVJKXRA1VJXHF1TQ02T9"
+      }
+    ]
+  },
+  "task_id": "task_01M8WYFVJKXRA1VJXHF1TQ02T9",
+  "state": "submitted"
+}

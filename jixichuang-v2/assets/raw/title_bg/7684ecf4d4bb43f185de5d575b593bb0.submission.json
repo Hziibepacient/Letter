@@ -1,0 +1,24 @@
+{
+  "endpoint": "/v1/images/generations",
+  "request": {
+    "model": "gpt-image-2.6-ext",
+    "version": "flare",
+    "prompt": "Atmospheric title screen background for a Northern Song Dynasty winter frontier narrative game, in the exact Song Dynasty Gongbi and silk ink-wash illustration style of the reference image. Very dark warm ink-charcoal night atmosphere overall so cream-white title calligraphy in the upper-center stands out clearly. The center and upper-center 70% of the canvas is quiet deep warm-black ink-wash night emptiness with ultra-subtle drifting snowflakes and misty ink wash. Near the lower-right edge only, a subtle poetic silhouette of a traditional Song wooden lattice window softly glowing with a tiny warm amber oil-lamp light inside, beside a delicate bare winter branch dusted with snow. Restrained, literary, museum-grade Chinese painting aesthetic. Strictly NO text, NO calligraphy, NO UI.",
+    "size": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "n": 1,
+    "output_format": "webp"
+  },
+  "response": {
+    "code": 200,
+    "data": [
+      {
+        "status": "submitted",
+        "task_id": "task_01M8WYQV9M2Y2XPQ4958CTN8F1"
+      }
+    ]
+  },
+  "task_id": "task_01M8WYQV9M2Y2XPQ4958CTN8F1",
+  "state": "submitted"
+}

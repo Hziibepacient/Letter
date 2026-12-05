@@ -1,0 +1,24 @@
+{
+  "endpoint": "/v1/images/generations",
+  "request": {
+    "model": "gpt-image-2.6-ext",
+    "version": "sunburst",
+    "prompt": "Museum-grade cinematic game ending illustration in the exact Song Dynasty Gongbi and classical silk ink-wash style of the reference image (delicate fine ink outlines, muted mineral pigments, aged silk-paper texture, poetic lighting). Scene 'Warmth Lingers in the Ink': Poignant warm-and-cool contrast. On the left-to-center side of the frame, an intimate close-medium shot beside the same Northern Song wooden lattice west window after the winter snow has just stopped, pale cool moonlight and snow-glow outside the window contrasting with the single warm amber bronze oil lamp on the table. The same gentle Northern Song woman in plain muted pale-grey Song robe rests her slender fingertips tenderly over a heavily black-inked rice paper letter under the lamplight, as if feeling the warmth left in the remaining ink. Subtle quiet beauty, bittersweet solace. The right 35% of the 16:9 composition fades gracefully into deep ink-charcoal shadow for clean typography placement. Strictly NO readable text, NO characters, NO UI.",
+    "size": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "n": 1,
+    "output_format": "webp"
+  },
+  "response": {
+    "code": 200,
+    "data": [
+      {
+        "status": "submitted",
+        "task_id": "task_01M8WYHBEQ35AJQJ1BFX993M2Z"
+      }
+    ]
+  },
+  "task_id": "task_01M8WYHBEQ35AJQJ1BFX993M2Z",
+  "state": "submitted"
+}

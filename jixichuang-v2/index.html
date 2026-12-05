@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110e">
+  <title>寄西窗 · 一纸黑墨，两地春风</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./brush-sprites.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./story-data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="scene-title">
+  <!-- 全局环境粒子画布（飘雪 / 烛尘） -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <!-- 柔和暗室点灯过渡层（从左上角油灯位径向晕开，不刺眼） -->
+  <div id="lamp-veil" class="lamp-veil" aria-hidden="true"></div>
+
+  <!-- 顶部极简全局控制 -->
+  <div class="global-corner" aria-label="全局控制">
+    <button id="btn-fullscreen" class="corner-chip" type="button" aria-pressed="false" title="切换全屏（快捷键 F）">
+      <span id="fs-label">全屏</span>
+    </button>
+    <button id="btn-sound" class="corner-chip" type="button" aria-pressed="true" title="开关环境音与交互音（快捷键 M）">
+      <span class="chip-dot" aria-hidden="true"></span>
+      <span id="sound-label">声</span>
+    </button>
+    <button id="btn-about" class="corner-chip" type="button" title="史料与关于本作">典</button>
+  </div>
+
+  <!-- ==================== 第一幕：标题页 ==================== -->
+  <section id="screen-title" class="screen screen-title is-active" aria-label="标题页">
+    <div class="title-backdrop" aria-hidden="true">
+      <div class="title-art"></div>
+      <div class="title-window-glow"></div>
+      <div class="title-vignette"></div>
+    </div>
+
+    <div class="title-stage">
+      <div class="title-emblem">
+        <span class="title-era">北宋庆历四年 · 细腰城驿站</span>
+        <h1 class="game-logo" aria-label="寄西窗">
+          <img src="./assets/title-logo-xuanzong.png" alt="寄西窗" class="game-logo-img" draggable="false">
+        </h1>
+        <p class="game-subtitle">一纸黑墨，两地春风</p>
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-start" class="plaque-btn plaque-btn--primary" type="button">
+          <span class="plaque-corner tl" aria-hidden="true"></span>
+          <span class="plaque-corner tr" aria-hidden="true"></span>
+          <span class="plaque-corner bl" aria-hidden="true"></span>
+          <span class="plaque-corner br" aria-hidden="true"></span>
+          <span class="plaque-text">开始游戏</span>
+        </button>
+
+        <button id="btn-open-gallery" class="plaque-btn plaque-btn--ghost" type="button">
+          <span class="plaque-corner tl" aria-hidden="true"></span>
+          <span class="plaque-corner tr" aria-hidden="true"></span>
+          <span class="plaque-corner bl" aria-hidden="true"></span>
+          <span class="plaque-corner br" aria-hidden="true"></span>
+          <span class="plaque-text">原画鉴赏</span>
+        </button>
+        <p class="gallery-hint">含四结局动态原画、宋画工笔器物与章节速览</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 鉴赏幕：原画集（供评委与玩家速览全部视觉设计） ==================== -->
+  <section id="screen-gallery" class="screen screen-gallery" hidden aria-label="原画鉴赏">
+    <div class="gallery-stage">
+      <div id="gallery-visual" class="gallery-visual" aria-hidden="true">
+        <div id="gallery-art" class="gallery-art"></div>
+        <div id="gallery-lamp-fx" class="ending-lamp-fx"></div>
+        <canvas id="gallery-fx-canvas" class="ending-fx-canvas"></canvas>
+        <div class="gallery-scrim"></div>
+      </div>
+
+      <header class="gallery-topbar">
+        <button id="btn-gallery-back" class="text-slip-btn text-slip-btn--light" type="button">← 返回封面</button>
+        <div class="gallery-head-title">
+          <span class="hud-seal-tag">原画集</span>
+          <strong>《寄西窗》宋画工笔视觉与动态原画</strong>
+        </div>
+        <div class="gallery-quick-jumps" aria-label="章节速览">
+          <span>直达试玩：</span>
+          <button class="quick-jump-btn" type="button" data-jump-turn="0">第一封</button>
+          <button class="quick-jump-btn" type="button" data-jump-turn="3">第四封·滴墨</button>
+          <button class="quick-jump-btn" type="button" data-jump-turn="6">第七封·末信</button>
+        </div>
+      </header>
+
+      <div class="gallery-body">
+        <!-- 器物陈列视图（仅当选中“案头器物”时显示） -->
+        <div id="gallery-props-showcase" class="gallery-props-showcase" hidden>
+          <figure class="prop-card">
+            <img src="./assets/prop-inkstone.png" alt="端砚与狼毫毛笔">
+            <figcaption><strong>端砚 · 狼毫粗笔</strong><span>用于逐字点涂或拖曳涂黑军情</span></figcaption>
+          </figure>
+          <figure class="prop-card">
+            <img src="./assets/prop-dropper.png" alt="青瓷墨滴碟">
+            <figcaption><strong>青瓷墨滴碟</strong><span>第四封解锁 · 假作滴墨保全家话</span></figcaption>
+          </figure>
+          <figure class="prop-card">
+            <img src="./assets/prop-seal.png" alt="雕刻石朱印">
+            <figcaption><strong>驿传石朱印</strong><span>查验无误后沉稳落印放行</span></figcaption>
+          </figure>
+          <figure class="prop-card">
+            <img src="./assets/prop-inkpad.png" alt="青瓷冰裂纹印泥盒">
+            <figcaption><strong>青瓷朱砂印泥</strong><span>宋代冰裂纹青瓷配朱砂印泥</span></figcaption>
+          </figure>
+        </div>
+
+        <!-- 右侧说明卡片 -->
+        <aside class="gallery-info">
+          <span id="gallery-tag" class="ending-kicker">真结局 · 动态原画</span>
+          <h2 id="gallery-title" class="gallery-title">家书抵万金</h2>
+          <p id="gallery-condition" class="gallery-condition"></p>
+          <p id="gallery-desc" class="gallery-desc"></p>
+          <blockquote id="gallery-quote" class="gallery-quote" hidden></blockquote>
+        </aside>
+      </div>
+
+      <!-- 底部缩略图导航条 -->
+      <nav id="gallery-thumbs" class="gallery-thumbs" aria-label="选择原画"></nav>
+    </div>
+  </section>
+
+  <!-- ==================== 第二幕：黑雾序幕 & 章间过场 ==================== -->
+  <section id="screen-interlude" class="screen screen-interlude" hidden aria-live="polite">
+    <canvas id="fog-canvas" class="fog-canvas" aria-hidden="true"></canvas>
+    <div class="interlude-inner">
+      <p id="interlude-speaker" class="interlude-speaker" hidden></p>
+      <div id="interlude-lines" class="interlude-lines"></div>
+      <div id="interlude-action-wrap" class="interlude-action-wrap">
+        <button id="btn-interlude-next" class="plaque-btn plaque-btn--lamp" type="button">
+          <span class="plaque-corner tl" aria-hidden="true"></span>
+          <span class="plaque-corner tr" aria-hidden="true"></span>
+          <span class="plaque-corner bl" aria-hidden="true"></span>
+          <span class="plaque-corner br" aria-hidden="true"></span>
+          <span id="interlude-btn-label" class="plaque-text">点灯</span>
+        </button>
+      </div>
+    </div>
+    <button id="btn-reveal-all" class="reveal-all-btn" type="button">显全文</button>
+  </section>
+
+  <!-- ==================== 第三幕：核心书案 ==================== -->
+  <main id="screen-desk" class="screen screen-desk" hidden>
+    <!-- 真实宋画工笔老木案底图 + 动态油灯光晕 -->
+    <div class="desk-backdrop" aria-hidden="true">
+      <div class="desk-art"></div>
+      <div class="desk-lamp-glow"></div>
+      <div class="desk-lamp-flicker"></div>
+      <div class="desk-vignette"></div>
+    </div>
+
+    <!-- 纤细卷宗顶栏（清楚交代心意/疑心含义与阈值刻度） -->
+    <header class="desk-hud">
+      <div class="hud-chapter">
+        <span id="hud-step" class="hud-seal-tag">第壹封</span>
+        <span id="hud-chapter-title" class="hud-chapter-name">动土</span>
+        <span class="hud-sep" aria-hidden="true">·</span>
+        <span id="hud-date" class="hud-date">庆历四年 腊月初六</span>
+      </div>
+
+      <div class="hud-meters" aria-label="当前状态" aria-live="polite">
+        <div class="meter-item meter-heart" tabindex="0">
+          <div class="meter-row">
+            <span class="meter-label">心意</span>
+            <span class="meter-bar">
+              <i id="bar-heart"></i>
+              <b class="meter-mark" style="left:75%" aria-hidden="true"></b>
+            </span>
+            <strong id="val-heart" class="meter-num">40</strong>
+          </div>
+          <span class="meter-sub">护家话 · 75达意</span>
+          <div class="meter-tip">保留夫妻家话可增心意，误涂会扣减；终局满 75 且末信成句方能传情达意。</div>
+        </div>
+
+        <div class="meter-item meter-suspicion" tabindex="0">
+          <div class="meter-row">
+            <span class="meter-label">疑心</span>
+            <span class="meter-bar">
+              <i id="bar-suspicion"></i>
+              <b class="meter-mark meter-mark--warn" style="left:60%" aria-hidden="true"></b>
+            </span>
+            <strong id="val-suspicion" class="meter-num">0</strong>
+            <span id="badge-review" class="review-stamp" hidden>终审</span>
+          </div>
+          <span class="meter-sub">删军情 · 60终审 / 100事发</span>
+          <div class="meter-tip">漏涂军情会招巡检疑心；达 60 记入终审，满 100 当场拿问收缴朱印。</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 移动端纸签快捷条 -->
+    <div id="mobile-dossier-bar" class="mobile-dossier-bar" aria-label="案头文书切换"></div>
+
+    <!-- 书案主体工作区 -->
+    <div class="desk-workspace">
+      <!-- 左案：全部当关线索直接摊开成纸笺 + 底部紧凑器物工具 -->
+      <aside class="desk-left" aria-label="左案文书与笔砚">
+        <div class="notes-column">
+          <!-- 1. 军府禁例（冷色官纸） -->
+          <section class="note-card note-card--rule" aria-label="军府禁例">
+            <header class="note-card-head">
+              <span class="note-stamp">禁例</span>
+              <strong id="rule-title">禁例一</strong>
+              <button id="btn-rule-history" class="note-more-btn" type="button" hidden>前令</button>
+            </header>
+            <p id="rule-text" class="note-card-body"></p>
+          </section>
+
+          <!-- 2. 西窗来笺（暖色宣纸） -->
+          <section id="reply-card" class="note-card note-card--reply" aria-label="西窗来笺">
+            <header class="note-card-head">
+              <span class="note-stamp note-stamp--warm">来笺</span>
+              <strong id="reply-title">刘氏附笺</strong>
+              <button id="btn-reply-history" class="note-more-btn" type="button" hidden>旧笺</button>
+            </header>
+            <p id="reply-text" class="note-card-body"></p>
+          </section>
+
+          <!-- 3. 随关卡解锁的官札 / 字验 / 历日（全部直接摊开，无需点开弹窗） -->
+          <div id="extra-notes" class="extra-notes" hidden aria-label="官札、字验与历日"></div>
+        </div>
+
+        <!-- 4. 真实器物工具区（并排紧凑布局，把高度留给上方文书） -->
+        <section id="prop-tools" class="prop-tools" aria-label="笔砚工具">
+          <button id="tool-brush" class="prop-btn is-selected" type="button" aria-pressed="true">
+            <span class="prop-halo" aria-hidden="true"></span>
+            <img src="./assets/prop-inkstone.png" alt="" class="prop-img" draggable="false">
+            <span class="prop-caption">
+              <strong>粗笔涂黑</strong>
+              <small>点涂拖墨</small>
+            </span>
+          </button>
+
+          <button id="tool-drop" class="prop-btn prop-btn--drop" type="button" aria-pressed="false" hidden>
+            <span class="prop-halo" aria-hidden="true"></span>
+            <img src="./assets/prop-dropper.png" alt="" class="prop-img" draggable="false">
+            <span class="prop-caption">
+              <strong>滴墨掩字</strong>
+              <small id="drop-remaining">余 2 滴</small>
+            </span>
+          </button>
+        </section>
+      </aside>
+
+      <!-- 右案（视觉 C 位）：驿卒对白 + 宣纸家书 + 烛下读信条 + 朱印 -->
+      <section class="desk-right" aria-label="待查家书">
+        <div id="courier-strip" class="courier-strip">
+          <span id="courier-role" class="role-badge">驿卒</span>
+          <p id="courier-text" class="courier-text"></p>
+        </div>
+
+        <div class="letter-frame">
+          <div class="letter-underfold" aria-hidden="true"></div>
+          <article id="paper" class="letter-paper" aria-labelledby="letter-title">
+            <header class="letter-header">
+              <span id="letter-date" class="letter-date">庆历四年 腊月初六</span>
+              <h2 id="letter-title" class="letter-title" tabindex="-1">动土</h2>
+            </header>
+
+            <p id="letter-greeting" class="letter-greeting">刘氏亲启</p>
+
+            <div id="columns" class="letter-columns"></div>
+
+            <div class="letter-footer-meta">
+              <p id="letter-signature" class="letter-signature">世衡手书</p>
+              <div id="stamp-impression" class="stamp-impression" hidden aria-hidden="true">
+                <span>驿传<br>放行</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="preview-ribbon" class="preview-ribbon">
+          <span id="preview-label" class="preview-tag">她会读到</span>
+          <p id="preview-text" class="preview-text" aria-live="polite"></p>
+        </div>
+
+        <div id="feedback-box" class="feedback-box" role="status" hidden></div>
+
+        <footer class="desk-action-bar">
+          <div class="action-left">
+            <p id="action-hint" class="action-hint">点按或顺着文字拖笔涂黑，再点或右键擦去。</p>
+            <button id="btn-reset" class="text-slip-btn" type="button" disabled>重写本封</button>
+          </div>
+
+          <div class="action-right">
+            <button id="btn-stamp" class="seal-prop-btn" type="button">
+              <span class="seal-visual" aria-hidden="true">
+                <img src="./assets/prop-inkpad.png" alt="" class="seal-pad-img" draggable="false">
+                <img src="./assets/prop-seal.png" alt="" class="seal-stone-img" draggable="false">
+              </span>
+              <span class="seal-btn-label">
+                <strong>落印放行</strong>
+                <small>落印不悔</small>
+              </span>
+            </button>
+
+            <button id="btn-onward" class="plaque-btn plaque-btn--primary plaque-btn--compact" type="button" hidden>
+              <span class="plaque-corner tl" aria-hidden="true"></span>
+              <span class="plaque-corner tr" aria-hidden="true"></span>
+              <span class="plaque-corner bl" aria-hidden="true"></span>
+              <span class="plaque-corner br" aria-hidden="true"></span>
+              <span id="onward-label" class="plaque-text">拆下一封</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- 手机端底部停靠栏 -->
+    <div id="mobile-dock" class="mobile-dock" aria-label="快捷操作">
+      <div class="mobile-dock-tools">
+        <button id="m-tool-brush" class="m-tool-btn is-selected" type="button">
+          <img src="./assets/prop-inkstone.png" alt="" draggable="false">
+          <span>粗笔</span>
+        </button>
+        <button id="m-tool-drop" class="m-tool-btn" type="button" hidden>
+          <img src="./assets/prop-dropper.png" alt="" draggable="false">
+          <span id="m-drop-label">滴墨 2</span>
+        </button>
+        <button id="m-btn-reset" class="m-text-btn" type="button" disabled>重写</button>
+      </div>
+      <div class="mobile-dock-primary">
+        <button id="m-btn-stamp" class="m-seal-btn" type="button">
+          <span class="m-seal-glyph" aria-hidden="true">驿</span>
+          <span>落印放行</span>
+        </button>
+        <button id="m-btn-onward" class="m-onward-btn" type="button" hidden>拆下一封</button>
+      </div>
+    </div>
+
+    <!-- 通用文书展开浮层（用于查看前令、旧笺、官札、字验、历日及手机抽屉） -->
+    <div id="dossier-modal" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-backdrop" id="dossier-modal-bg"></div>
+      <div class="mobile-drawer-sheet">
+        <div class="mobile-drawer-head">
+          <strong id="dossier-modal-title">案头文书</strong>
+          <button id="dossier-modal-close" class="drawer-close-btn" type="button">收起</button>
+        </div>
+        <div id="dossier-modal-body" class="mobile-drawer-body"></div>
+      </div>
+    </div>
+
+    <!-- 首封聚光高亮 + 箭头指向新手引导 -->
+    <div id="guide-overlay" class="guide-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="guide-title">
+      <div id="guide-backdrop" class="guide-backdrop"></div>
+      <div id="guide-spotlight" class="guide-spotlight" hidden></div>
+      <div id="guide-card" class="guide-card" data-arrow="none">
+        <span class="guide-arrow" aria-hidden="true"></span>
+        <div class="guide-card-head">
+          <span id="guide-step-num" class="guide-step-num">1 / 5</span>
+          <strong id="guide-title" class="guide-title">你的身份与差事</strong>
+        </div>
+        <p id="guide-text" class="guide-text"></p>
+        <div class="guide-actions">
+          <button id="btn-guide-skip" class="guide-skip" type="button">略过引导</button>
+          <button id="btn-guide-next" class="guide-next" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 第四幕：全屏动态原画结局 ==================== -->
+  <section id="screen-ending" class="screen screen-ending" hidden aria-labelledby="ending-title">
+    <div id="ending-visual" class="ending-visual" aria-hidden="true">
+      <div id="ending-art" class="ending-art"></div>
+      <div id="ending-lamp-fx" class="ending-lamp-fx"></div>
+      <canvas id="ending-fx-canvas" class="ending-fx-canvas"></canvas>
+      <div class="ending-scrim"></div>
+    </div>
+
+    <div class="ending-panel">
+      <span id="ending-kicker" class="ending-kicker">家书去处</span>
+      <h2 id="ending-title" class="ending-title" tabindex="-1">家书抵万金</h2>
+      <div id="ending-story" class="ending-story"></div>
+      <div id="ending-epilogue" class="ending-epilogue"></div>
+
+      <div class="ending-actions">
+        <button id="btn-restart" class="plaque-btn plaque-btn--primary plaque-btn--compact" type="button">
+          <span class="plaque-corner tl" aria-hidden="true"></span>
+          <span class="plaque-corner tr" aria-hidden="true"></span>
+          <span class="plaque-corner bl" aria-hidden="true"></span>
+          <span class="plaque-corner br" aria-hidden="true"></span>
+          <span class="plaque-text">重查此卷</span>
+        </button>
+        <button id="btn-ending-gallery" class="text-slip-btn text-slip-btn--light" type="button">原画鉴赏</button>
+        <button id="btn-ending-about" class="text-slip-btn text-slip-btn--light" type="button">史料与出处</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 史料与关于本作弹窗 ==================== -->
+  <dialog id="dialog-about" class="about-dialog" aria-labelledby="about-title">
+    <div class="about-inner">
+      <h2 id="about-title">关于《寄西窗》与史料出处</h2>
+      <p>本作以北宋庆历四年冬至五年正月种世衡督筑细腰城为历史背景，七封边关家书、具体日期、来往口信、军府查验条与驿铺审信小吏均为剧情创作。</p>
+      <p><strong>史实参考：</strong>范仲淹《种世衡墓志铭》及《宋史》卷三三五记载，种世衡苦寒督筑细腰城，城成后病发，卒于庆历五年正月初七，妻刘氏封万年县君。</p>
+      <p><strong>字验暗码：</strong>北宋《武经总要·字验》记载取旧诗四十个不重字以代军务；「巴山」之暗指为本作艺术设定。</p>
+      <p><strong>驿制与墨韵：</strong>查验递件灵感参考《永乐大典》所引《金玉新书》驿制条文；湿墨洇开手感参考开源项目《墨韵》。</p>
+      <p><strong>字体与美术：</strong>采用马善政毛笔楷书、霞鹜文楷与思源宋体（按 SIL OFL 1.1 使用）；书案器物与结局原画为宋画工笔水墨风格定制。</p>
+      <p><strong>快捷键：</strong><code>F</code> 切换全屏 · <code>M</code> 静音开关 · <code>1 / 2</code> 切换粗笔与滴墨 · <code>R</code> 重写本封。</p>
+      <form method="dialog" class="about-footer">
+        <button class="plaque-btn plaque-btn--compact" type="submit">
+          <span class="plaque-corner tl" aria-hidden="true"></span>
+          <span class="plaque-corner tr" aria-hidden="true"></span>
+          <span class="plaque-corner bl" aria-hidden="true"></span>
+          <span class="plaque-corner br" aria-hidden="true"></span>
+          <span class="plaque-text">收起</span>
+        </button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
